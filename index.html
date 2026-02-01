@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine's Contract 💌</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+
+body {
+  font-family: 'Comic Neue', cursive;
+  background: linear-gradient(135deg, #ffe6ec, #fff0f5);
+  color: #c0392b;
+  margin: 0;
+  padding: 40px 20px;
+  overflow-x: hidden;
+  min-height: 100vh;
+  text-align: center;
+}
+
+#content {
+  max-width: 700px;
+  margin: 0 auto;
+  background: rgba(255,255,255,0.85);
+  padding: 30px;
+  border: 2px dashed #c0392b;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(198, 62, 94, 0.3);
+  position: relative;
+}
+
+h1 {
+  font-size: 3em;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px #ffc0cb;
+}
+
+p {
+  font-size: 1.2em;
+  margin: 15px 0;
+}
+
+#buttons {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+button {
+  font-size: 20px;
+  padding: 12px 30px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 120px;
+}
+
+/* Yes button pulse */
+#yes {
+  background-color: #ff4d6d;
+  color: #fff;
+  animation: pulse 1.5s infinite;
+}
+
+#yes:hover {
+  transform: scale(1.1);
+}
+
+/* No button simple hover */
+#no {
+  background-color: #adb5bd;
+  color: #fff;
+}
+
+#no:hover {
+  animation: wiggle 0.5s;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes wiggle {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+  75% { transform: rotate(-10deg); }
+  100% { transform: rotate(0deg); }
+}
+
+#disclaimer {
+  font-size: 0.9em;
+  margin-top: 30px;
+  opacity: 0.8;
+  font-style: italic;
+}
+
+#gif-container img {
+  max-width: 80%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 24px;
+  animation: floatUp 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translateY(-50vh) rotate(180deg); }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+/* MOBILE ADJUSTMENTS */
+@media(max-width: 500px){
+  body { padding: 20px 10px; }
+  h1 { font-size: 2em; }
+  p { font-size: 1em; }
+  button { font-size: 18px; padding: 12px 20px; min-width: 100px; }
+  #buttons { gap: 10px; }
+  #gif-container img { max-width: 100%; }
+  .heart { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<div id="content">
+  <h1>Valentine’s Contract 💌</h1>
+  <p id="message">This Agreement (“Contract”) hereby obligates you to consider this Valentine offer seriously.</p>
+
+  <div id="gif-container">
+    <img id="main-gif" src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExMnk2a2JuaTZ0czZzMzkyOTdzenZoeWhuZzdtcjA4YWwxYnd3OHB6bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/oDzZcpDm6AYKI/giphy.gif">
+  </div>
+
+  <div id="buttons">
+    <button id="yes">Sign & Accept ✅</button>
+    <button id="no">Deny ❌</button>
+  </div>
+
+  <p id="disclaimer">
+    Disclaimer: By existing, you automatically agree to the terms of love.
+  </p>
+</div>
+
+<audio id="pop">
+  <source src="https://freesound.org/data/previews/523/523015_5121236-lq.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noButton = document.getElementById("no");
+const yesButton = document.getElementById("yes");
+const message = document.getElementById("message");
+const gif = document.getElementById("main-gif");
+const sound = document.getElementById("pop");
+const contentDiv = document.getElementById("content");
+
+// Messages for each No click
+const noMessages = [
+  "Clause 1: Denial not recognized under this Agreement.",
+  "Clause 2: You are legally required to reconsider.",
+  "Clause 3: Denial violates Article of Ownership 💖"
+];
+
+// GIFs to cycle each No click
+const noGifs = [
+  "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExeGxzYmc1eW44ZnRqMzB5dm1vMTNpZWxkN3BsMWxkbjRhdGVuMmI3cyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/jOpLbiGmHR9S0/giphy.gif",
+  "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExOXZmeHJic2R6MDQxa20yMnljZTNyZ2htaGlrZDhoZ2k4czF5cmY2ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/0pzLcdeSHCG75b4zUl/giphy.gif",
+  "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExeHowdWpxY3Q5cHFlZGJubTBpcDlieWFpYzUzeTE2aTl4ZnFrenByMiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/yrLiOGUTzwzJCmhWKC/giphy.gif"
+];
+const finalGif = "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExMWtocXg0bTRrcjl0M3EydzhkcjF2NWtuYXllaTJnMzRqaGo5dWcwZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/5Lde07vLz8en6s66Zz/giphy.gif"; // replace with your favorite
+let noClickCount = 0;
+
+noButton.addEventListener("click", () => {
+  if (noClickCount < noMessages.length) {
+    message.innerText = noMessages[noClickCount];
+    gif.src = noGifs[noClickCount]; // change GIF each click
+    noClickCount++;
+  } else {
+    // Final clause
+    message.innerText = "Final Clause: By continuing to exist, you accept all obligations of love 💖";
+gif.src = finalGif; // <-- new GIF here
+
+    noButton.style.opacity = "0";
+    setTimeout(() => {
+      noButton.innerText = "Sign & Accept 💖";
+      noButton.style.backgroundColor = "#ff4d6d";
+      noButton.style.opacity = "1";
+      noButton.onclick = yesClicked;
+    }, 500);
+  }
+});
+
+yesButton.addEventListener("click", yesClicked);
+
+function yesClicked() {
+  sound.currentTime = 0;
+  sound.play();
+
+  for (let i = 0; i < 120; i++) {
+    const pop = document.createElement("div");
+    pop.innerText = Math.random() > 0.5 ? "🎉" : "💖";
+    pop.className = "heart";
+    pop.style.left = Math.random() * 100 + "vw";
+    pop.style.fontSize = 20 + Math.random() * 20 + "px";
+    pop.style.transform = `rotate(${Math.random() * 360}deg)`;
+    document.body.appendChild(pop);
+    setTimeout(() => pop.remove(), 3000);
+  }
+
+  contentDiv.innerHTML = `
+    <h1>Contract Executed! 💍💖🎉</h1>
+    <p style="font-size:18px;">Congratulations! All legal obligations of love, cuddles, and ownership are now fully in effect.</p>
+    <div style="text-align:center; margin-top:20px;">
+      <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnVldzV1Z292MDFwbzVueWJ3Y3pqZ21jM3Q0MXU2Zmt3ZG0yYmtoZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9uXPLZpTgSHcY/giphy.gif" style="width:200px; border-radius:12px; max-width: 80%;">
+    </div>
+    <p style="margin-top:20px; font-style:italic;">Prepare for unconditional love and affection.</p>
+  `;
+}
+
+// Floating hearts
+const emojis = ["💖","💘","😍","🥰","😘","❤️"];
+setInterval(() => {
+  const e = document.createElement("div");
+  e.className = "heart";
+  e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+  e.style.left = Math.random() * 100 + "vw";
+  e.style.fontSize = (18 + Math.random()*30) + "px";
+  e.style.transform = `rotate(${Math.random()*360}deg)`;
+  document.body.appendChild(e);
+  setTimeout(() => e.remove(), 6000);
+}, 300);
+</script>
+</body>
+</html>
